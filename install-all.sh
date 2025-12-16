@@ -1,5 +1,14 @@
 #!/bin/bash
 
+echo "Make sure that you know your sudo(root) password as script will not be able to work without it, make sure to enter it when prompted."
+echo "Due to recent library issue with yay on omarchy, script will (re)install the latest version of yay, which fixes the issue."
+echo "Script will begin in 5s..."
+sleep 5
+mkdir ~/yay_update && cd ~/yay_update
+git clone https://aur.archlinux.org/yay.git && cd yay
+makepkg -si
+
+
 if ! command -v zsh &>/dev/null; then
     yay -S --noconfirm --needed zsh
 fi
@@ -7,7 +16,7 @@ fi
 yay -S --noconfirm --needed asdf-vm
 
 if ! command -v asdf &>/dev/null; then
-    echo "asdf is not installed. Please run ./install-asdf.sh first."
+    echo "asdf is not installed."
     exit 1
 fi
 
@@ -26,7 +35,7 @@ if ! asdf list nodejs &>/dev/null || [ -z "$(asdf list nodejs 2>/dev/null)" ]; t
 fi
 
 if ! command -v asdf &>/dev/null; then
-    echo "asdf is not installed. Please run ./install-asdf.sh first."
+    echo "asdf is not installed."
     exit 1
 fi
 
@@ -190,7 +199,7 @@ echo "Hyprland overrides setup complete!"
 set +e
 
 if ! command -v zsh &>/dev/null; then
-    echo "Zsh is not installed. Please run ./install-packages.sh first."
+    echo "Zsh is not installed."
     exit 1
 fi
 
