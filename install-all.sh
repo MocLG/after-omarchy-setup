@@ -126,8 +126,8 @@ set +e
 yay -S --noconfirm --needed stow
 
 RIGINAL_DIR=$(pwd)
-#Using my personal favorite dotfiles by typecraft-dev
-REPO_URL="https://github.com/typecraft-dev/dotfiles"
+#Using my personal favorite dotfiles by typecraft-dev, however we will be using my fork with several fixes
+REPO_URL="https://github.com/MocLG/dotfiles"
 REPO_NAME="dotfiles"
 
 is_stow_installed() {
